@@ -1,0 +1,1 @@
+An [English version of PolyGen Wiki](https://github.com/alvisespano/Polygen/wiki) is available!
