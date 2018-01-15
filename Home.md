@@ -4,11 +4,21 @@ Il Wiki di PolyGen ha lo scopo di raccogliere documentazione, consigli e trucchi
 
 ![PolyGUI Screenshot][PolyGUI]
 
-# Cos'è PolyGen?
+# Cos’è il Polygen
 
-PolyGen è un programma per generare frasi casuali in base a regole grammaticali, ossia seguendo regole sintattiche e lessicali personalizzabili dall'utente. 
+Dal [sito ufficiale]:
 
-PolyGen è in grado di interpretare un file di testo sorgente, contenente una definizione grammaticale basata su regole probabilistiche in notazione EBNF, ed eseguirlo, producendo un testo come risultato. L'esecuzione di una grammatica consiste nell'esplorazione delle sue regole seguendo un itinerario casuale; il risultato consiste nella frase costruita lungo il tragitto, che varierà da un esecuzione all'altra.
+> Il Polygen è un programma che genera frasi casuali secondo una definizione grammaticale, ovvero seguendo un corpus programmabile di regole sintattiche e lessicali.
+> 
+> Formalmente è un interprete di un metalinguaggio che permette di definire linguaggi.
+> 
+> Interpretare, in generale, significa eseguire un programma ed infine riportarne il risultato; nel caso del Polygen il programma è una grammatica sorgente, l’esecuzione consiste nell’esplorazione di tale grammatica lungo un percorso casuale ed il risultato consiste in una frase.
+> 
+> Sebbene il Polygen sia quindi un programma abbastanza serio, in quale maniera più nobile potrebbe essere utilizzato se non come strumento di parodia di abitudini, stereotipi e trend di questa disgraziata epoca?
+> 
+> I principi della parodia sono, prima, mettere a fuoco una tematica ridicola, poi, astrarne regole e schemi (nella fattispecie in termini di una definizione grammaticale) tramite i quali riprodurla attraverso lo strumento della variazione.
+> 
+> E la casualità è perfetta a questo scopo grazie al suo comportamento imprevedibile e asemantico.
 
 
 # Link Esterni
@@ -19,3 +29,5 @@ PolyGen è in grado di interpretare un file di testo sorgente, contenente una de
 [PolyGUI]: ./screenshot_PolyGUI.png "Screenshot di PolyGUI in azione"
 
 [www.polygen.org]: http://www.polygen.org/ "Visita il sito ufficiale di PolyGen (in italiano)"
+
+[sito ufficiale]: http://www.polygen.org/it/casa "Visita il sito ufficiale di PolyGen (in italiano)"
