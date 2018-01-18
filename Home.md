@@ -1,6 +1,6 @@
-# Benvenuti al Wiki del PolyGen!
+# Benvenuti al Wiki del Polygen!
 
-Il Wiki di PolyGen ha lo scopo di raccogliere documentazione, consigli e trucchi, e link a risorse riguardanti PolyGen. Chiunque può contribuire al Wiki modificando le pagine o creandone di nuove.
+Il Wiki di Polygen ha lo scopo di raccogliere documentazione, consigli e trucchi, e link a risorse riguardanti Polygen. Chiunque può contribuire al Wiki modificando le pagine o creandone di nuove.
 
 ![PolyGUI Screenshot][PolyGUI]
 
@@ -28,6 +28,6 @@ Dal [sito ufficiale]:
  
 [PolyGUI]: ./screenshot_PolyGUI.png "Screenshot di PolyGUI in azione"
 
-[www.polygen.org]: http://www.polygen.org/ "Visita il sito ufficiale di PolyGen (in italiano)"
+[www.polygen.org]: http://www.polygen.org/ "Visita il sito ufficiale di Polygen (in italiano)"
 
-[sito ufficiale]: http://www.polygen.org/it/casa "Visita il sito ufficiale di PolyGen (in italiano)"
+[sito ufficiale]: http://www.polygen.org/it/casa "Visita il sito ufficiale di Polygen (in italiano)"

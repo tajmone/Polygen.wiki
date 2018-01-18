@@ -1,3 +1,3 @@
-An [English version of PolyGen Wiki] is available!
+An [English version of Polygen Wiki] is available!
 
-[English version of PolyGen Wiki]: https://github.com/alvisespano/Polygen/wiki "Go to the PolyGen English Wiki"
+[English version of Polygen Wiki]: https://github.com/alvisespano/Polygen/wiki "Go to the Polygen English Wiki"
