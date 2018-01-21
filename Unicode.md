@@ -60,15 +60,15 @@ Ora che abbiamo il nome in arabo, dobbiamo convertirlo nelle corrispondenti enti
 
 Questa sequenza di entità SGML rappresenta il nostro nome di Polygen in arabo (sillabato: _Bū_-_lī_-_ǧēn_):
 
-|    AR   | IT |   Entità  |        Descrizione         |
-|---------|----|-----------|----------------------------|
-| &#x628; | b  | `&#x628;` | ‎0628 — Arabic letter BEH  |
-| &#x648; | ū  | `&#x648;` | ‎0648 — Arabic letter WAW  |
-| &#x644; | l  | `&#x644;` | ‎0644 — Arabic letter LAM  |
-| &#x64A; | ī  | `&#x64A;` | ‎064A — Arabic letter YEH  |
-| &#x62C; | ǧ  | `&#x62C;` | ‎062C — Arabic letter JEEM |
-| &#x627; | ē  | `&#x627;` | ‎0627 — Arabic letter ALEF |
-| &#x646; | n  | `&#x646;` | ‎0646 — Arabic letter NOON |
+|    AR   | IT |   Entità  | Unicode  |      Descrizione       |
+|---------|----|-----------|----------|------------------------|
+| &#x628; | b  | `&#x628;` | `U+0628` | ‎ Arabic letter _BEH_  |
+| &#x648; | ū  | `&#x648;` | `U+0648` | ‎ Arabic letter _WAW_  |
+| &#x644; | l  | `&#x644;` | `U+0644` | ‎ Arabic letter _LAM_  |
+| &#x64A; | ī  | `&#x64A;` | `U+064A` | ‎ Arabic letter _YEH_  |
+| &#x62C; | ǧ  | `&#x62C;` | `U+062C` | ‎ Arabic letter _JEEM_ |
+| &#x627; | ē  | `&#x627;` | `U+0627` | ‎ Arabic letter _ALEF_ |
+| &#x646; | n  | `&#x646;` | `U+0646` | ‎ Arabic letter _NOON_ |
 
 Si noti come, nonostante l'arabo si scriva da destra a sinistra, l'ordine di comparizione delle entità nella stringa è da sinistra a destra; cionostante, la scritta araba verrà visualizzata nell'ordine giusto.
 
@@ -112,13 +112,33 @@ Riprendiamo la nostra parola araba di prima, il nome del Polygen. Adesso ci serv
 \xD8\xA8\xD9\x88\xD9\x84\xD9\x8A\xD8\xAC\xD8\xA7\xD9\x86
 ```
 
+Si faccia caso a come la parola araba viene decodificata in UTF-8, ciascuna lettera è ora rappresentata da due caratteri:
+
+
+|    AR   | IT |     UTF-8     | Unicode  |      Descrizione       |
+|---------|----|---------------|----------|------------------------|
+| &#x628; | b  | `\xD8`+`\xA8` | `U+0628` | ‎ Arabic letter _BEH_  |
+| &#x648; | ū  | `\xD9`+`\x88` | `U+0648` | ‎ Arabic letter _WAW_  |
+| &#x644; | l  | `\xD9`+`\x84` | `U+0644` | ‎ Arabic letter _LAM_  |
+| &#x64A; | ī  | `\xD9`+`\x8A` | `U+064A` | ‎ Arabic letter _YEH_  |
+| &#x62C; | ǧ  | `\xD8`+`\xAC` | `U+062C` | ‎ Arabic letter _JEEM_ |
+| &#x627; | ē  | `\xD8`+`\xA7` | `U+0627` | ‎ Arabic letter _ALEF_ |
+| &#x646; | n  | `\xD9`+`\x86` | `U+0646` | ‎ Arabic letter _NOON_ |
+
+> __NOTA__ — In UTF-8, un carattere Unicode può essere rappresentato da un numero variabile di byte (da 1 a 4). In questo esempio, tutti i caratteri impiegati sono rappresentabili tramite 2 byte, in UTF-8; tenete però conto che potreste imbattervi in casi in cui il numero di byte per carattere è diverso.
+
+
 Bene, ora abbiamo la nostra sequenza di byte UTF-8, sotto forma di escape esadecimali. Però Polygen supporta solo gli escape Ascii, quindi dovremo convertire i valori da esadecimale a decimale; per farlò ci basterà la calcolatrice di Windows e un po' di pazienza:
+
+![screenshot Calcolatrice][screenshot Calcolatrice]
+
+Fatto! ecco la nostra stringa UTF-8:
 
 ```
 \216\168\217\136\217\132\217\138\216\172\216\167\217\134
 ```
 
-Bene, ora siamo pronti a crare la nostra grammatica UTF-8. Il file [`polyARhtml.grm`][polyARhtml.grm] contiene la seguente definizione:
+Ora siamo pronti a crare la nostra grammatica UTF-8. Il file [`polyARhtml.grm`][polyARhtml.grm] contiene la seguente definizione:
 
 ``` ebnf
 S ::= "Polygen in Arabo si scrive \"" ^ ArUTF8 ^ "\"!";
@@ -182,6 +202,7 @@ Queste sono le due grammatiche utilizzate negli esempi di questo tutorial:
 
 [screenshot polyARhtml]: ./screenshot_polyARhtml.gif "Anteprima dell'output di polyARhtml in Chrome"
 [screenshot polyARutf8]: ./screenshot_polyARutf8.gif "Anteprima dell'output di polyARhtml in Notepad++"
+[screenshot Calcolatrice]: ./screenshot_Calcolatrice.gif "Usare la calcolatrice di Windows per convertire numeri esadecimali in decimali"
 
 [ASCII]: https://it.wikipedia.org/wiki/ASCII "Visita la pagina 'ASCII' su Wikipedia"
 [Unicode]: https://it.wikipedia.org/wiki/Unicode "Visita la pagina 'Unicode' su Wikipedia"
