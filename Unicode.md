@@ -156,6 +156,10 @@ Abbiamo rediretto l'output generato da Polygen in un file di testo con estension
 
 ![screenshot di polyARutf8][screenshot polyARutf8]
 
+> __NOTA__ — Non tutti gli editor di testo sono in grado di visualizzare correttamente le ligature delle lettere arabe. [Notepad++] (un editor open source) supporta molto bene le lingue bidirezionali. 
+> 
+> Inoltre, in questi esempi ho volutamente omesso di trattare i caratteri di controllo Unicode per il [testo bidirezionale]; ma nulla impedisce di implentarli in quei casi in cui fossero necessari.
+
 # Link
 
 ## File Sorgenti degli Esempi
@@ -187,12 +191,9 @@ Queste sono le due grammatiche utilizzate negli esempi di questo tutorial:
 
 
 [Cratteri Validi]: ./Cratteri-Validi "Vedi la pagina 'Cratteri Validi` di questo Wiki"
-
-
 [Entità Wikipedia]: https://it.wikipedia.org/wiki/Entit%C3%A0_(markup) "Visita la pagina 'Entità (markup)' su Wikipedia"
-
 [Entità Wikibooks]: https://it.wikibooks.org/wiki/HTML/Entit%C3%A0 "Visita la pagina 'HTML/Entità' su Wikibooks"
-
+[testo bidirezionale]: https://en.wikipedia.org/wiki/Bi-directional_text "Visita la pagina 'Bi-directional text' su Wikipedia EN"
 
 [HTML entity encoder/decoder]: https://mothereff.in/html-entities "Convertitore online di entità HTML, di Mathias Bynens"
 [UTF-8 encoder/decoder]: https://mothereff.in/utf-8 "Convertitore online da Unicode a UTF-8, di Mathias Bynens"
