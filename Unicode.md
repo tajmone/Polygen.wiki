@@ -13,6 +13,7 @@ Tutorial sull'impiego di caratteri Unicode nelle grammatiche Polygen
     - [Un Esempio Pratico](#un-esempio-pratico)
 - [Unicode Tramite UTF-8](#unicode-tramite-utf-8)
     - [Esempio Pratico](#esempio-pratico)
+- [Conclusione](#conclusione)
 - [Link](#link)
     - [File Sorgenti degli Esempi](#file-sorgenti-degli-esempi)
     - [Strumenti Online](#strumenti-online)
@@ -156,9 +157,15 @@ Abbiamo rediretto l'output generato da Polygen in un file di testo con estension
 
 ![screenshot di polyARutf8][screenshot polyARutf8]
 
-> __NOTA__ — Non tutti gli editor di testo sono in grado di visualizzare correttamente le ligature delle lettere arabe. [Notepad++] (un editor open source) supporta molto bene le lingue bidirezionali. 
-> 
-> Inoltre, in questi esempi ho volutamente omesso di trattare i caratteri di controllo Unicode per il [testo bidirezionale]; ma nulla impedisce di implentarli in quei casi in cui fossero necessari.
+> __NOTA__ — Non tutti gli editor di testo sono in grado di visualizzare correttamente le ligature delle lettere arabe. [Notepad++] (un editor open source) supporta molto bene le lingue bidirezionali; molti editor (inclusi quelli commerciali) non sono altrettanto efficienti.
+
+# Conclusione
+
+In questo tutorial ho scelto di proposito un'esempio Unicode in arabo, proprio perché è una delle lingue che rappresenta maggiori sfide per una corretta rappresentazione (oltre ad essere una lingua scritta da destra a sinistra, le sue ligature sono complesse). E ho altresì voluto dimostrare come sia possible generare con Polygen una produzione testuale in cui una parola araba appare nel mezzo di una frase italiana (la "sfida nella sfida", per così dire).
+
+In questi esempi ho volutamente omesso di trattare i caratteri di controllo Unicode per il [testo bidirezionale] (che avrebbero solo appesantito il tutorial), ma nulla impedisce di implentarli in quei casi in cui fossero necessari per un controllo capillare della direzionalità.
+
+In ogni caso, nella maggior parte degli scenari d'uso quotidiani, vi ritroverete a gestire caratteri Unicode che risulteranno visualizzabili dalla maggior parte delle applicazioni, senza intoppi. Inoltre, vi ritroverete a reindirizzare l'output di Polygen perlopiù verso applicazioni mirate, in grado di gestire bene l'UTF-8. Per tutti gli altri casi esistono utilità da riga di comando per la conversione tra i vari formati di codifica, in grado di filtrate il vostro output e adattarlo a ogni situazione.
 
 # Link
 
