@@ -27,6 +27,9 @@ L'unica interfaccia grafica nota per il Polygen è la PolyGUI, un'applicativo pe
 
 PolyGUI consente di aprire grammatiche sorgenti Polygen, di editarle (dispone di un editor con colorazione di sintassi), e di testarne l'output in formato testo o in HTML.
 
+![PolyGUI Screenshot][PolyGUI]
+
+
 # Classi PHP
 
 Sono disponibili almeno due classi PHP per interfacciarsi al Polygen.
@@ -74,6 +77,9 @@ Ho trovato in rete un wrapper Polygen in C, risalente al 2005, utilizzato per il
  ****************************************************************************/
 ```
 
+
+
+[PolyGUI]: ./screenshot_PolyGUI.png "Screenshot di PolyGUI in azione"
 
 [pagina di download]: http://www.polygen.org/it/download "Visita la pagina di download di www.polygen.org"
 
