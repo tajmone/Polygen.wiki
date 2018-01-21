@@ -1,0 +1,3 @@
+S ::= "Polygen in Arabo si scrive \"" ^ ArEntities ^ "\"!";
+
+ArEntities := "&#x0628;&#x0648;&#x0644;&#x064A;&#x062C;&#x0627;&#x0646;" ;
