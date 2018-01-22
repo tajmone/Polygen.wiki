@@ -23,7 +23,12 @@ Una lista (probabilmente non esaustiva) di vari applicativi terze parti per il P
 
 L'unica interfaccia grafica nota per il Polygen è la PolyGUI, un'applicativo per Windows creato da __^anakin^__ e disponibile gratuitamente dalla [pagina di download] del sito www.polygen.org:
 
-- http://www.polygen.org/dist/PolyGUI-1.3.1-win32.zip
+- http://www.polygen.org/dist/PolyGUI-1.3.1-win32.zip (link per il download diretto)
+
+È altresi disponibile all'interno dello zippato con i binari di Polygen precompilati per Windows, nel repository di Polygen (testati su Windows 10):
+
+- [`Polygen1.6.0-PolyGUI_Win10.zip`][Polygen Win Zip] (link per il download diretto)
+
 
 PolyGUI consente di aprire grammatiche sorgenti Polygen, di editarle (dispone di un editor con colorazione di sintassi), e di testarne l'output in formato testo o in HTML.
 
@@ -82,6 +87,9 @@ Ho trovato in rete un wrapper Polygen in C, risalente al 2005, utilizzato per il
 [PolyGUI]: ./screenshot_PolyGUI.png "Screenshot di PolyGUI in azione"
 
 [pagina di download]: http://www.polygen.org/it/download "Visita la pagina di download di www.polygen.org"
+
+[Polygen Win Zip]: https://github.com/alvisespano/Polygen/raw/master/Polygen1.6.0-PolyGUI_Win10.zip "Scarica gli eseguibili precompilati di Polygen e PolyGUI per Windows (include la DLL compatibile con Win 10)"
+
 
 [PHPPolygen]: https://www.phpclasses.org/package/4656-PHP-Generate-phrases-based-on-a-grammar-using-Polygen.html "PHPPolygen: Generate phrases based on a grammar using Polygen"
 [PHP FusaroBot]: https://pastebin.com/9wcTw5Rf "Visualizza la classe PHP usata da FusaroBot"
