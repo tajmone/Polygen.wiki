@@ -10,6 +10,8 @@ Lista dei caratteri impiegabili nelle grammatiche Polygen.
 
 - [Introduzione](#introduzione)
 - [Ascii Escapes](#ascii-escapes)
+- [Occhio alla Sterlina](#occhio-alla-sterlina)
+    - [Dimostrazione](#dimostrazione)
 - [Link](#link)
     - [Pagine Correlate](#pagine-correlate)
     - [Link di Approfondimento](#link-di-approfondimento)
@@ -42,14 +44,20 @@ __All'interno di stringhe__, i caratteri consentiti sono:
     + - * / ^ = ~ < > % # $ £ & @ ' ` _ |
     ```
 
-- ulteriori caratteri tramite escape sequences:
-    - `"` virgolette doppie (tramite `\"`)
-    - `\` backslash (tramite `\\`)
-    - tabulatore (tramite `\t`)
-    - backspace (tramite `\b`)
-    - line feed (`LF`, tramite `\n`)
-    - carriage return (`CR`, tramite `\r`)
+    (per l'uso di `£`, si legga [l'avvertenza][nota sterlina])
+
+- ulteriori caratteri tramite sequenze escape:
+    + `\\`  barra inversa (_backslash_)
+    + `\"`  virgolette doppie
+    + `\n`  avanzamento riga (_new line_: `LF`)
+    + `\r`  ritorno di carrello (_carriage return_: `CR`)
+    + `\b`  _backspace_
+    + `\t`  tabulazione orizzontale (_tab_)
+
 - qualsiasi carattere Ascii tramite `\nnn` (dove _nnn_ è un codice Ascii decimale a tre cifre)
+
+Praticamente, nelle stringhe sono impiegabili tutti i caratteri nel range Ascii __32__–__127__, ad eccezione del __34__ (`"`) e del __92__ (`\`) che richiedono l'escaping (`\"` e `\\`, rispettivamente).
+
 
 # Ascii Escapes
 
@@ -61,6 +69,51 @@ Oggi, con l'avvento dell'Unicode, è molto più comune trovare applicazioni che 
 
 In quest'ottica, `\nnn` può essere usata per produrre qualsiasi carattere Unicode tramite la sequenza di byte che lo rappresenta in UTF-8.
 
+
+# Occhio alla Sterlina
+
+Nelle grammatiche Polygen, `£` (simbolo della sterlina) è considerato un carattere valido all'interno delle stringhe. Il problema è che questo carattere non rientra nel range Ascii (0–127) poiché il suo codice numerico è __163__ (0xA3), e rientra nel cosiddetto [ASCII esteso].
+
+La presenza di questo carattere nell'output di Polygen causerà un errore se rediretto ad un applicativo che accetta input in UTF-8.
+
+È quindi sconsigliato l'uso diretto del carattere `£` in contesti in cui viene impiegato UTF-8; lo si sostituisca invece con la sequenza di byte con cui è rappresentato in UTF-8 (`0xC2 0xA3`):
+
+    "\194\163"
+
+## Dimostrazione 
+
+Per una verifica pratica di quanto sopra, creeremo una grammatica "`test_sterlina.grm`":
+
+```ebnf
+S := "La sterlina: £." ;
+```
+
+il tentativo di reindirizzarne l'output a pandoc causerà un errore:
+
+```
+D:\>polygen test_sterlina.grm | pandoc
+pandoc: Cannot decode byte '\xa3': Data.Text.Internal.Encoding.decodeUtf8: Invalid UTF-8 stream
+
+D:\>
+```
+
+Ora proviamo con "`test_sterlina_utf8.grm`", in cui `£` è sostituito dalle sequenze escape della sua rappresentazione UTF-8:
+
+```ebnf
+S := "La sterlina: \194\163." ;
+```
+
+Per testarla reindirizzeremo l'output di pandoc verso un file di testo (poiché nel CMD il carattere `£` in UTF-8 non sarebbe visulizzabile):
+
+```
+D:\>polygen test_sterlina_utf8.grm | pandoc -t plain > test_sterlina_utf8.txt
+
+D:\>
+```
+
+Nessun errore! Ed aprendo il file `test_sterlina_utf8.txt` possiamo constatare che il carattere `£` è ben rappresentato:
+
+    La sterlina: £.
 
 
 
@@ -78,8 +131,12 @@ In quest'ottica, `\nnn` può essere usata per produrre qualsiasi carattere Unico
 - [Wikipedia: UTF-8][UTF-8]
 
 [ASCII]: https://it.wikipedia.org/wiki/ASCII "Visita la pagina 'ASCII' su Wikipedia"
+[ASCII esteso]: https://it.wikipedia.org/wiki/ASCII_esteso "Visita la pagina 'ASCII esteso' su Wikipedia"
 [Unicode]: https://it.wikipedia.org/wiki/Unicode "Visita la pagina 'Unicode' su Wikipedia"
 [UTF-8]: https://it.wikipedia.org/wiki/UTF-8 "Visita la pagina 'UTF-8' su Wikipedia"
 
 
 [Unicode]: ./Unicode  "Vedi la pagina 'Unicode` di questo Wiki"
+
+
+[nota sterlina]: #occhio-alla-sterlina "Vedi la sezione 'Occhio alla Sterlina'"
