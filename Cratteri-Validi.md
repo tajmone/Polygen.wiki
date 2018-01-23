@@ -56,14 +56,14 @@ __All'interno di stringhe__, i caratteri consentiti sono:
 
 - qualsiasi carattere Ascii tramite `\nnn` (dove _nnn_ è un codice Ascii decimale a tre cifre)
 
-Praticamente, nelle stringhe sono impiegabili tutti i caratteri nel range Ascii __32__–__127__, ad eccezione del __34__ (`"`) e del __92__ (`\`) che richiedono l'escaping (`\"` e `\\`, rispettivamente).
+Praticamente, nelle stringhe sono impiegabili tutti i caratteri nel range Ascii __32__–__126__, ad eccezione del __34__ (`"`) e del __92__ (`\`) che richiedono l'escaping (`\"` e `\\`, rispettivamente).
 
 
 # Ascii Escapes
 
 La sequenza escape `\nnn`, menzionata sopra, è in grado di produrre qualsiasi carattere nel range 0–255. Benché nel manuale di Polygen essa sia menzionata come "codice ASCII decimale", in realtà questa sequenza escape produrrà nell'output finale il byte rappresentato dal valore _nnn_ — se questi verrà interpretato come Ascii o meno, dipenderà dal contesto in cui l'output verrà maneggiato.
 
-La codifica Ascii originale (a 7 bit) riguarda solo i caratteri compresi tra 0–127. I caratteri da 128 a 255 possono essere interpretati diversamente a seconda del contesto. In passato era comune utilizzare diversi sistemi di codifica per interpretare i caratteri da 128–255 (le _code page_, ma anche set di caratteri proprietari) a seconda del contesto linguistico, o per altre ragioni, comunque al fine di ottimizzare quello che un tempo era un set di caratteri assai limitato.
+La codifica Ascii originale (a 7 bit) riguarda solo i caratteri compresi tra 0–126. I caratteri da 128 a 255 possono essere interpretati diversamente a seconda del contesto. In passato era comune utilizzare diversi sistemi di codifica per interpretare i caratteri da 128–255 (le _code page_, ma anche set di caratteri proprietari) a seconda del contesto linguistico, o per altre ragioni, comunque al fine di ottimizzare quello che un tempo era un set di caratteri assai limitato.
 
 Oggi, con l'avvento dell'Unicode, è molto più comune trovare applicazioni che interpreteranno l'input testuale secondo la codifica UTF-8. In tali contesti, è più utile pensare alla sequenza di escape di Polygen come una "Char escape", o più semplicemente una "Byte escape" — ossia una sequenza escape in grado di produrre qualsiasi carattere/byte nel range 0–255.
 
@@ -72,7 +72,7 @@ In quest'ottica, `\nnn` può essere usata per produrre qualsiasi carattere Unico
 
 # Occhio alla Sterlina
 
-Nelle grammatiche Polygen, `£` (simbolo della sterlina) è considerato un carattere valido all'interno delle stringhe. Il problema è che questo carattere non rientra nel range Ascii (0–127) poiché il suo codice numerico è __163__ (0xA3), e rientra nel cosiddetto [ASCII esteso].
+Nelle grammatiche Polygen, `£` (simbolo della sterlina) è considerato un carattere valido all'interno delle stringhe. Il problema è che questo carattere non rientra nel range Ascii (0–126) poiché il suo codice numerico è __163__ (0xA3), e rientra nel cosiddetto [ASCII esteso].
 
 La presenza di questo carattere nell'output di Polygen causerà un errore se rediretto ad un applicativo che accetta input in UTF-8.
 
