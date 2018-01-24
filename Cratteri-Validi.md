@@ -121,7 +121,8 @@ Nessun errore! Ed aprendo il file `test_sterlina_utf8.txt` possiamo constatare c
 
 ## Pagine Correlate
 
-- [Unicode][Unicode]
+- [Unicode]
+- [PolyTools]
 
 
 ## Link di Approfondimento
@@ -137,6 +138,6 @@ Nessun errore! Ed aprendo il file `test_sterlina_utf8.txt` possiamo constatare c
 
 
 [Unicode]: ./Unicode  "Vedi la pagina 'Unicode` di questo Wiki"
-
+[PolyTools]: ./PolyTools  "Vedi la pagina 'PolyTools` di questo Wiki"
 
 [nota sterlina]: #occhio-alla-sterlina "Vedi la sezione 'Occhio alla Sterlina'"

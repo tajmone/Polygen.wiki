@@ -13,10 +13,12 @@ Tutorial sull'impiego di caratteri Unicode nelle grammatiche Polygen
     - [Un Esempio Pratico](#un-esempio-pratico)
 - [Unicode Tramite UTF-8](#unicode-tramite-utf-8)
     - [Esempio Pratico](#esempio-pratico)
+    - [PolyEscapist, Uno Strumento Dedicato](#polyescapist-uno-strumento-dedicato)
 - [Conclusione](#conclusione)
 - [Link](#link)
     - [File Sorgenti degli Esempi](#file-sorgenti-degli-esempi)
     - [Strumenti Online](#strumenti-online)
+    - [Strumenti Offline](#strumenti-offline)
     - [Pagine Correlate](#pagine-correlate)
     - [Link di Approfondimento](#link-di-approfondimento)
 
@@ -159,6 +161,22 @@ Abbiamo rediretto l'output generato da Polygen in un file di testo con estension
 
 > __NOTA__ — Non tutti gli editor di testo sono in grado di visualizzare correttamente le ligature delle lettere arabe. [Notepad++] (un editor open source) supporta molto bene le lingue bidirezionali; molti editor (inclusi quelli commerciali) non sono altrettanto efficienti.
 
+## PolyEscapist, Uno Strumento Dedicato
+
+Ai fini didattici, in questo tutorial vi ho mostrato come convertire manualmente del testo Unicode in sequenze escape per Polygen, un passo alla volta, usando strumenti classici.
+
+La buona notizia è che, dopo aver scritto questo tutorial, ho creato uno strumento apposito per questo scopo, il [PolyEscapist]. 
+Si tratta di un'interfaccia grafica in cui editare/incollare il testo Unicode da convertire; poi basterà cliccare sul buttone `CONVERTI` e ci verrà restituita una stringa UTF-8 escaped pronta ad essere usata in una grammatica Polygen:
+
+![PolyEscapist Screenshot][screenshot PolyEscapist]
+
+Praticamente, questo utile strumento è in grado di fare in un singolo click ciò che vi ho appena mostrato come fare in più passaggi e utilizzando più strumenti. Ovviamente, ho conservato quest'informazione per ultimo, se no vi sareste fatti prendere dall'entusiasmo e non avreste più letto questo tutorial (mentre invece è importante capire cosa succede "sotto il cofano" del Polygen).
+
+Per maggiori informazioni su PolyEscapist e come scaricarlo:
+
+- [PolyEscapist]
+
+
 # Conclusione
 
 In questo tutorial ho scelto di proposito un'esempio Unicode in arabo, proprio perché è una delle lingue che rappresenta maggiori sfide per una corretta rappresentazione (oltre ad essere una lingua scritta da destra a sinistra, le sue ligature sono complesse). E ho altresì voluto dimostrare come sia possible generare con Polygen una produzione testuale in cui una parola araba appare nel mezzo di una frase italiana (la "sfida nella sfida", per così dire).
@@ -181,11 +199,14 @@ Queste sono le due grammatiche utilizzate negli esempi di questo tutorial:
 - [HTML entity encoder/decoder][HTML entity encoder/decoder]
 - [UTF-8 encoder/decoder][UTF-8 encoder/decoder]
 
+## Strumenti Offline
+
+- [PolyEscapist]
+
 ## Pagine Correlate
 
-- [Cratteri Validi][Cratteri Validi]
-
-
+- [Cratteri Validi]
+- [PolyTools]
 
 ## Link di Approfondimento
 
@@ -198,6 +219,10 @@ Queste sono le due grammatiche utilizzate negli esempi di questo tutorial:
 
 
 [Cratteri Validi]: ./Cratteri-Validi "Vedi la pagina 'Cratteri Validi` di questo Wiki"
+[PolyTools]: ./PolyTools  "Vedi la pagina 'PolyTools` di questo Wiki"
+
+
+
 [Entità Wikipedia]: https://it.wikipedia.org/wiki/Entit%C3%A0_(markup) "Visita la pagina 'Entità (markup)' su Wikipedia"
 [Entità Wikibooks]: https://it.wikibooks.org/wiki/HTML/Entit%C3%A0 "Visita la pagina 'HTML/Entità' su Wikibooks"
 [testo bidirezionale]: https://en.wikipedia.org/wiki/Bi-directional_text "Visita la pagina 'Bi-directional text' su Wikipedia EN"
@@ -207,6 +232,9 @@ Queste sono le due grammatiche utilizzate negli esempi di questo tutorial:
 
 [polyARhtml.grm]: ./polyARhtml.grm "Esempio di grammatica Unicode tramite entità SGML"
 [polyARutf8.grm]: ./polyARutf8.grm "Esempio di grammatica Unicode tramite UTF-8"
+[PolyEscapist]: ./PolyTools#polyescapist
+
+[screenshot PolyEscapist]: ./screenshot_PolyEscapist.gif "Screenshot of PolyEscapist in action"
 
 [screenshot polyARhtml]: ./screenshot_polyARhtml.gif "Anteprima dell'output di polyARhtml in Chrome"
 [screenshot polyARutf8]: ./screenshot_polyARutf8.gif "Anteprima dell'output di polyARhtml in Notepad++"
