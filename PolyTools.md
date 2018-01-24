@@ -69,6 +69,6 @@ Al momento sono disponibili solo i binari per Windows. I binari per Linux dovreb
 [PolyEscapist screenshot]: ./screenshot_PolyEscapist.gif "Screenshot di PolyEscapist in azione"
 
 
-[nota sull'uso della sterlina]: CaratteriValidi#occhio-alla-sterlina "Vedi la nota 'Occhio alla Sterlina'"
+[nota sull'uso della sterlina]: ./Cratteri-Validi#occhio-alla-sterlina "Vedi la nota 'Occhio alla Sterlina'"
 
 [download]: https://github.com/alvisespano/Polygen/raw/master/PolyTools-windows_2018-01-24.zip "Download latest release of PolyTools for Windows (precompiled binaries)"
