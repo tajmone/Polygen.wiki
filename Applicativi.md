@@ -62,6 +62,8 @@ Highlight è un programma gratuito ed open source, creato da André Simon e rila
 
 Sono disponibili almeno due classi PHP per interfacciarsi al Polygen.
 
+Queste classi PHP consentono di interfacciarsi al servizio Polygen Web tramite la API del server:
+
 - [PHPPolygen] — di InuYaksa (PHP5), LGPL 2.1
 - [PHP FusaroBot] — di Alessandro Longo (aka AVL), usata per il [FusaroBot]
 
