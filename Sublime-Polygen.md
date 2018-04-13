@@ -1,10 +1,13 @@
 Supporto per le grammatiche Polygen in Sublime Text 3.
 
+- https://packagecontrol.io/packages/Polygen
+
+
 -----
 
 **Indice**
 
-<!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="true" lowercase_only_ascii="true" uri_encoding="true" depth="3" -->
+<!-- MarkdownTOC autolink="true" bracket="round" autoanchor="false" lowercase="only_ascii" uri_encoding="true" levels="1,2,3" -->
 
 - [Introduzione a Sublime-Polygen](#introduzione-a-sublime-polygen)
     - [Sublime Text 3](#sublime-text-3)
@@ -15,8 +18,9 @@ Supporto per le grammatiche Polygen in Sublime Text 3.
         - [Polygen Monokai](#polygen-monokai)
     - [Goto Symbol](#goto-symbol)
     - [Build Systems](#build-systems)
-    - [Snippet Info Grammatica](#snippet-info-grammatica)
-        - [Impiego di Variabili Personalizzate](#impiego-di-variabili-personalizzate)
+    - [Snippet](#snippet)
+        - [Snippet Info Grammatica](#snippet-info-grammatica)
+        - [Snippet per Simboli Non-Terminali](#snippet-per-simboli-non-terminali)
 - [Installazione](#installazione)
     - [Requisiti di Sistema](#requisiti-di-sistema)
     - [Installazione via Package Control](#installazione-via-package-control)
@@ -29,6 +33,7 @@ Supporto per le grammatiche Polygen in Sublime Text 3.
 
 # Introduzione a Sublime-Polygen
 
+- https://packagecontrol.io/packages/Polygen
 - https://github.com/tajmone/sublime-polygen
 
 Sublime-Polygen è un package gratuito per Sublime Text 3 che aggiunge il supporto per la sintassi delle grammatiche Polygen, funzionalità di editing mirate, e la possibilità di invocare Polygen dirattemente dall'editor per testare le grammatiche sorgenti con varie opzioni.
@@ -36,6 +41,10 @@ Sublime-Polygen è un package gratuito per Sublime Text 3 che aggiunge il suppor
 Grazie a questo package, è possibile beneficiare della potenza di Sublime Text per la creazione di grammatiche Polygen. Scrivere una grammatica non è mai stato così agevole.
 
 Sublime-Polygen è stato creato da [Tristano Ajmone], nel febbraio 2018, e pubblicato con licenza MIT.
+
+Questa pagina del Wiki è stata concepita come versione italiana «ufficiale» della presentazione di Sublime-Polygen e le istruzioni su come installarlo, in alternativa alla [documentazione ufficiale inglese]. È comunque possibile che questa pagina non sia sempre aggiornata all'ultima versione di Sublime-Polygen, e che quindi non ne menzioni le ultime funzionalità aggiunte. Lo scopo della presente è di offrire un quadro generale del package Sublime-Polygen; per informazioni aggiornate e dettagliate si rimanda alla [documentazione ufficiale inglese].
+
+
 
 ## Sublime Text 3
 
@@ -67,7 +76,9 @@ Una volta installato Sublime-Polygen, Sublime-Text riconoscerà automaticamente 
 - [Temi colore]
 - [Goto Symbol per non-terminali ed etichette]
 - [Build systems per testare le grammatiche]
-- [Snippet info grammatica]
+- [Snippet per la creazione rapida di]:
+    + [info grammatica]
+    + [simboli non-terminali]
 
 ## Colorazione della sintassi
 
@@ -143,7 +154,13 @@ laddove, in assenza della specifica "`to file`", l'output di ciascuna operazione
 
 I vari build system disponibili rappresentano le tipiche operazioni di testing impiegate durante la scrittura di una grammatica, e consentono di eseguire questi test senza lasciare l'editor. Quando si lavora ad una grammatica molto grossa, che produce un output lungo, conviene utilizzare la versione `to file` dei vari build system: mantenendo aperto in Sublime Text il file di output, esso verrà aggiornato automaticamente ad ogni esecuzione del build, consentendo così di testare in tempo reale le produzioni di una grammatica.
 
-## Snippet Info Grammatica
+## Snippet
+
+La funzionalità _snippet_ di Sublime Text consente di accedere a dei template di codice preconfezionati tramite la digitazione di pochi caratteri (il nome dello snippet seguito dal tasto di tabulazione <kbd>Tab</kbd>).
+
+Il pacchetto Sublime-Polygen aggiungerà degli snippet creati _ad hoc_ per semplificare l'editing delle grammatiche Polygen. Questi snippet saranno disponibili solo all'interno dei file sorgenti di grammatica con estensione "`*.grm`".
+
+### Snippet Info Grammatica
 
 L'Info snippet offre un rapido template per aggiungere ad una grammatica il blocco di descrizione:
 
@@ -170,9 +187,9 @@ Il simbolo non-terminale `I` è utilizzato da Polygen per fornire una stringa de
 
 Si è liberi di aggiungere i propri campi personalizzati, e di omettere i campi che non interessano. È altresì possibile creare una copia del file "`Polygen/snippets/info.sublime-snippet`" in "`Packages/User/`" e adattarlo alle proprie esigenze (lo snippet modificato sostituirà quello predefinito).
 
-### Impiego di Variabili Personalizzate
+#### Impiego di Variabili Personalizzate
 
-Lo snippeto `info` consente di impiegare variabili d'ambiente personalizzate come valori predefiniti per alcuni campi:
+Lo snippet `info` consente di impiegare variabili d'ambiente personalizzate come valori predefiniti per alcuni campi:
 
 ![Variabili di Snippet Info][Screenshot info env vars]
 
@@ -232,11 +249,25 @@ I ::=   "title:    \n"
 
 Questa personalizzazione consente un'ulteriore ottimizzazione dei tempi di creazione delle grammatiche, oltre che prevenire refusi.
 
+### Snippet per Simboli Non-Terminali
+
+Lo snippet Non-Terminal è una conveniente scorciatoia per definire rapidamente simboli non terminali o il simbolo iniziale `S`.
+
+
+![Snippet per Simboli Non-Terminali][Screenshot non-terminal snippet]
+
+Digitando "`nt`"+<kbd>Tab</kbd> all'interno di un file "`*.grm`", verrà prodotto:
+
+```polygen
+S ::=  ;
+```
+
+Lo snippet produce, di default, la definizione per il simbolo iniziale `S`, che è richiesto in ogni gramamtica. Puoi preservare il simbolo `S` e saltare direttamente alla definizione tramite <kbd>TAB</kbd>, oppure puoi prima sovrascrivere `S` con il nome del simbolo non-terminale desiderato.
+
+
 # Installazione
 
-Il metodo d'installazione consigliato è tramite [Package Control] (_attualmente non disponibile_) — direttamente dall'editor — poiché consente l'aggiornamento automatico di Sublime-Polygen a versioni future.
-
-Finché il pacchetto non verrà reso disponibile tramite Package Control, il metodo consigliato è l'[installazione manuale] del file `Polygen.sublime-package`.
+Il metodo d'installazione consigliato è [tramite Package Control] — direttamente dall'editor — poiché consente l'aggiornamento automatico di Sublime-Polygen a versioni future.
 
 ## Requisiti di Sistema
 
@@ -244,7 +275,7 @@ Sublime-Polygen richiede __Sublime Text 3__ BUILD `>=3149`.
 
 Le funzonalità Build System richiedono che il programma Polygen sia presente nel PATH di sistema.
 
-> __NOTA__ — Attualmente (febbraio 2018) Sublime-Polygen funziona solo sulle DEV BUILD di Sublime Text (ossia, le pre-release). Dalla prossima stable release in poi sarà possibile utilizzarlo anche con le versioni stable, ma fino ad allora solo chi ha installato le anteprime per sviluppatori può usufruirne.
+> __NOTA__ — Attualmente (marzo 2018) Sublime-Polygen funziona solo sulle DEV BUILD di Sublime Text (ossia, le pre-release). Dalla prossima stable release in poi sarà possibile utilizzarlo anche con le versioni stable, ma fino ad allora solo chi ha installato le anteprime per sviluppatori può usufruirne.
 > 
 >  Le DEV BUILD di Sublime Text sono riservate a utenti con la licenza, mentre le stable release possono essere utilizzate in prova (senza restrizioni di tempo né funzionalità) da chiunque.
 > 
@@ -252,9 +283,14 @@ Le funzonalità Build System richiedono che il programma Polygen sia presente ne
 
 ## Installazione via Package Control
 
-Attualmente Sublime-Polygen è in [lista d'attesa] per essere incluso in Package Control (i tempi d'attesa non dovrebbero essere lunghi, si spera).
+Tramite menù, accedi a  __Preferences__ » __Package Control__ : __Install Package__. Nel campo di ricerca digita "Polygen", ti verrà suggerito il pacchetto da installare, clicca e conferma. 
 
-Una volta approvato, sarà possibile installarlo tramite Package Control, direttamente da Sublime Text 3. L'installazione tramite Package Control garantisce che Sublime-Polygen venga aggiornato automaticamente.
+L'installazione tramite Package Control garantisce che Sublime-Polygen sarà sempre aggiornato automaticamente.
+
+Puoi visitare la pagina di Sublime-Polygen su Package Control:
+
+- https://packagecontrol.io/packages/Polygen
+
 
 ## Installazione Manuale
 
@@ -293,24 +329,30 @@ git pull
 ```
 
 
-[lista d'attesa]: https://github.com/wbond/package_control_channel/pull/6948 "Vedi pull request per l'approvazione di Sublime-Polygen in Package Control"
-
 
 [Colorazione della sintassi]: #colorazione-della-sintassi
 [Temi colore]: #temi-colore
 [Goto Symbol per non-terminali ed etichette]: #goto-symbol
 [Goto Symbol]: #goto-symbol
 [Build systems per testare le grammatiche]: #build-systems
-[Snippet info Grammatica]: #snippet-info-grammatica
+[Snippet per la creazione rapida di]: #snippet
+[info Grammatica]: #snippet-info-grammatica
+[simboli non-terminali]: #snippet-per-simboli-non-terminali
+
 [Installazione Manuale]: #installazione-manuale
+[tramite Package Control]: #installazione-via-package-control "Vai alle istruzioni su come installare Sublime-Polygen tramite Package Control"
 
 [Screenshot Glamour]: ./screenshot_Sublime-Polygen_color-scheme-glamour.gif "'Polygen Glamour' color scheme screenshot"
 [Screenshot Monokai]: ./screenshot_Sublime-Polygen_color-scheme-monokai.gif "'Polygen Monokai' color scheme screenshot"
 [Screenshot Build Systems]: ./screenshot_Sublime-Polygen_build-systems.gif "Preview of Polygen build systems"
 [Screenshot info snippet]: ./screenshot_Sublime-Polygen_info-snippet.gif
 [Screenshot info env vars]: ./screenshot_Sublime-Polygen_info-snippet-vars.gif
+[Screenshot non-terminal snippet]: ./screenshot_Sublime-Polygen_non-terminal-snippet.gif
 
 [Sublime Text]: https://www.sublimetext.com/ "Vai al sito di Sublime text"
 [Package Control]: https://packagecontrol.io/ "Visita il sito di Package Control"
 
+[documentazione ufficiale inglese]: https://github.com/tajmone/sublime-polygen#sublime-polygen "Vai alla documentazione ufficiale di Sublime-Polygen (in inglese)"
+
 [Tristano Ajmone]: https://github.com/tajmone "Vedi il profilo GitHub di Tristano Ajmone"
+
