@@ -32,6 +32,7 @@ Su GitHub:
 - [Polygen Docs] — Nuovo repository per la documentazione delle specifiche del PML (_Polygen Meta Language_).
 - [Polygen Grammars] — Collezione di grammatiche del Polygen, selezionate da [Tristano Ajmone].
 - [Polygen PHP] — Implementazione in PHP (`>=5.6`) del Polygen, realizzata da [Riccardo Bastianini] nel 2020 (LGPL-3.0).
+- [pdonadeo/Polygen] — fork del repository Polygen modificata per la cross-compilazione a JavaScript, utilizzabile nel browser; a cura di [Paolo Donadeo].
 
 
 <!---------------------------------------------------------------------------->
@@ -50,9 +51,11 @@ Su GitHub:
 [Polygen PHP]: https://github.com/RBastianini/polygen-php
 [Polygen Grammars]: https://github.com/tajmone/polygen-grammars
 [Polygen Docs]: https://github.com/tajmone/polygen-docs "Visita il repository 'polygen-docs'"
+[pdonadeo/Polygen]: https://github.com/pdonadeo/Polygen "Polygen cross-compilabile in JavaScript"
 
 <!-- persone -->
 
+[Paolo Donadeo]: https://github.com/pdonadeo "Vedi il profilo GitHub di Paolo Donadeo"
 [Riccardo Bastianini]: https://github.com/RBastianini "Vedi il profilo GitHub di Riccardo Bastianini"
 [Tristano Ajmone]: https://github.com/tajmone "Vedi il profilo GitHub di Tristano Ajmone"
 
